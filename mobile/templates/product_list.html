@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>قائمة المنتجات</h1>
+  <ul>
+    {% for product in products %}
+      <li>
+        <strong>{{ product.name }}</strong> - {{ product.brand }} - {{ product.price }} ريال
+      </li>
+    {% endfor %}
+  </ul>
+{% endblock %}
