@@ -6,7 +6,113 @@
     من نحن
 </h1>
 <small class="d-flex justify-content-center">
-    موقع لبيع الهواتف المتنقلة والاكسسورات بأرخص الاسعار المنافسة
+محل متخصص في بيع احدث الاجهزة الذكيه بافضل الاسعار في المملكه 
 </small>
+
+
+  <!-- يسار: صندوق الخريطة) -->
+<div class="col-lg-8 mb-3">
+  <div class="card bg-primary-subtle border-primary" style="height: 260px;">
+    <div class="card-body p-0 h-100">
+      <iframe
+        src="https://www.google.com/maps?q=%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6+%D8%AD%D9%8A+%D8%A7%D9%84%D9%85%D9%84%D8%B2&output=embed"
+        width="100%"
+        height="100%"
+        style="border:0;"
+        allowfullscreen
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="خريطة: الرياض - حي الملز">
+      </iframe>
+    </div>
+  </div>
+</div>
+
+<!-- نموذج الانضمام لفريق العمل  -->
+<div class="row mt-5">
+  <div class="col">
+    <!-- عنوان النموذج -->
+    <div class="row">
+      <div class="col">
+        <h3 class="alert alert-primary text-center">طلب الانضمام لفريق العمل</h3>
+      </div>
+    </div>
+    <hr class="text-muted">
+
+    <!-- الصف الأول: الاسم، الهاتف، البريد -->
+    <div class="row mt-3">
+      <div class="col">
+        <label class="form-label">الاسم الكامل</label>
+        <input type="text" class="form-control" placeholder="أدخل اسمك الكامل">
+      </div>
+      <div class="col">
+        <label class="form-label">رقم الهاتف</label>
+        <input type="text" class="form-control" placeholder="أدخل رقم هاتفك">
+      </div>
+      <div class="col">
+        <label class="form-label">البريد الإلكتروني</label>
+        <input type="text" class="form-control" placeholder="you@example.com">
+      </div>
+    </div>
+    <hr class="text-muted">
+
+    <!-- الصف الثاني: العنوان، المسمى الوظيفي، تاريخ الميلاد، رابط السيرة -->
+    <div class="row mt-3">
+      <div class="col">
+        <label class="form-label">العنوان</label>
+        <input type="text" class="form-control" placeholder="أدخل عنوانك">
+      </div>
+      <div class="col">
+        <label class="form-label">المسمى الوظيفي المطلوب</label>
+        <select class="form-select">
+          <option selected>اختر المسمى الوظيفي</option>
+          <option>موظف استقبال</option>
+          <option>مدير مكتب</option>
+          <option>نادل</option>
+          <option>مضيف</option>
+          <option>مدير الفندق</option>
+        </select>
+      </div>
+      <div class="col">
+        <label class="form-label">تاريخ الميلاد</label>
+        <input type="date" class="form-control">
+      </div>
+      <div class="col">
+        <label class="form-label">رابط السيرة الذاتية</label>
+        <input type="text" class="form-control" placeholder="https://">
+      </div>
+    </div>
+
+    <!-- نوع التوظيف المفضل -->
+    <div class="row mt-3">
+      <h5 class="text-end mb-2">نوع التوظيف المفضل</h5>
+      <hr class="text-muted">
+      <div class="col d-flex justify-content-end">
+        <input type="radio" name="contractType" class="form-check-input" id="fullTime">
+        <label for="fullTime" class="form-check-label p-2">دوام كامل</label>
+        <input type="radio" name="contractType" class="form-check-input" id="partTime">
+        <label for="partTime" class="form-check-label p-2">دوام جزئي</label>
+      </div>
+    </div>
+    <hr class="text-muted">
+
+    <!-- خبرة وسفر -->
+    <div class="row mt-3">
+      <div class="col d-flex justify-content-end">
+        <input type="checkbox" class="form-check-input" id="exp5">
+        <label for="exp5" class="form-check-label p-2">خبرة أكثر من 5 سنوات</label>
+        <input type="checkbox" class="form-check-input" id="travel">
+        <label for="travel" class="form-check-label p-2">متاح للسفر</label>
+      </div>
+    </div>
+
+    <!-- زر الإرسال -->
+    <div class="row mt-4">
+      <div class="col text-center">
+        <button class="btn btn-danger px-4">إرسال الطلب</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 {% endblock  %}

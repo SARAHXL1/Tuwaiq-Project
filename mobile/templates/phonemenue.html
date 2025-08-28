@@ -1,31 +1,46 @@
-
-{% extends 'base.html'  %}
+{% extends 'base.html' %}
 {% block content %}
-{% load static %}
 
- <div class="container">
-    <h1 class="mb-4 text-center">قائمة الهواتف</h1>
-    <div class="row">
-        {%  for item in product %}
-          <div class="col-12 col-md-6 col-lg-4 ">
-            <div class="card h-100 shadow-sm border-0">
-                <img src="{{item.image.url}}" class="card-img-top" style="height: 250px;object-fit: contain;">
-               <div class="card-body">
-                 <h5 class="card-title">{{ item.name }}</h5>
-                 <p class="text-muted">{{item.brand}}</p>
-                 <ul class="list-unstyled small">
-                   <li>السعة {{item.storage}}</li>
-                   <li>اللون {{item.color}}</li>
-                 </ul>
-                 <div class="card-footer bg-white d-flex justify-content-between ">
-                    <span class="fw-bold text-success ">{{item.price}} رس</span>
-                    <a href="{% url 'getphone' %}?id={{item.id}}" class="btn btn-outline-danger">شراء</a>
-                 </div>
-               </div>
-            </div>
-          </div>
-        {% endfor  %}
+<div class="container-fluid py-5 px-4">
+ <!-- فقاعة عنوان التصنيف -->
+<div class="d-flex justify-content-center">
+  <div class="bg-light border rounded-pill px-4 py-4 shadow-sm mx-auto" style="width: 50%;">
+  <h1 class="mb-0 text-center fw-bold" style="color: rgb(41, 60, 116);"> {{ category.name }} </h1>
+  </div>
+</div>
+
+  <!-- وصف التصنيف -->
+  <p class="text-center text-muted fw-bold mt-4 mb-5">{{ category.description }}</p>
+
+  <!-- المنتجات -->
+  <div class="row">
+        {% for product in products %}
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-4 px-3">
+      <div class="card shadow-sm border-1 rounded-4 text-center p-3" style="min-height: 420px;">
+        <a href="{% url 'details' product.id %}" class="text-decoration-none text-dark">
+          <img src="{{ product.image.url }}"
+          alt="{{ product.name }}"
+          class="card-img-top rounded-4 mb-3"
+          style="width: 100%; height: 180px; object-fit: contain; background-color: #f8f9fa00; padding: 10px;">
+        </a>
+        <h5 class="fw-bold">{{ product.name }}</h5>
+        <p class="text-muted mb-1">الموديل: {{ product.brand }}</p>
+        {% if "GB" in product.storage %}
+          <p class="text-muted mb-1">المساحة: {{ product.storage|cut:"GB" }} جيجابايت</p>
+        {% else %}
+          <p class="text-muted mb-1">المساحة: {{ product.storage }}</p>
+        {% endif %}
+        <p class="text-muted mb-1">اللون: {{ product.color }}</p>
+        <p class="text-primary fw-semibold">{{ product.price|floatformat:0 }} ريال</p>
+        <a href="{% url 'details' product.id %}" class="btn btn-outline-primary rounded-pill mt-2">عرض التفاصيل</a>
+      </div>
     </div>
- </div>
+    {% empty %}
+      <div class="col-12 text-center text-muted">
+        لا توجد منتجات حالياً في هذا التصنيف.
+      <div class="card shadow-sm border-1 rounded-4" style="width: 22rem; transition: transform 0.2s;">
+    {% endfor %}
+  </div>
+</div>
 
 {% endblock %}

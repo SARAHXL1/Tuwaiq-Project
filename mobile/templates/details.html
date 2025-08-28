@@ -3,6 +3,7 @@
 {% block content %}
 {% load static %}
 
+
  <div class="container">
     <h1 class="mb-4 text-center">قائمة الهواتف</h1>
     <div class="row d-flex justify-content-between">
@@ -10,7 +11,7 @@
             <div class="card">
                 <div class="card-body">
                     
-                    <form action="{% url 'invioce'  %}" method="post">
+                    <form action="{% url 'invoice'  %}" method="post">
                         {% csrf_token %}
                         <input type="hidden" name="phone_id" value="{{ phone_id }}">
                         <div class="mb-4">

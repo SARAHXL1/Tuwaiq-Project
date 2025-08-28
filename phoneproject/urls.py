@@ -22,10 +22,12 @@ from django.conf.urls.static import static
 from mobile.views import GetphoneMenue
 
 urlpatterns = [
-    path("",views.Landpage,name='landpage'),
+    path('', views.Landpage, name='landpage'),
+    path('details/<int:id>/', views.details, name='details'),
     path('admin/', admin.site.urls),
     path('welcome/',views.Welcome),
     path('getdata/d/',views.Getdata),
+    path('invoice/', views.invoice, name="invoice"),
     path('senddata/<str:name>/',views.datasend),
     path('add/<int:d1>/<int:d2>',views.Add),
     path('example/<str:p1>/<str:p2>/<str:p12>/',views.example),
@@ -33,7 +35,8 @@ urlpatterns = [
     path('aboutus/',views.Aboutus,name='aboutus'),
     path('blog/',views.blog,name='blog'),
     path('getphone/',views.GetphoneMenue,name='getphone'),
-    path('invoice/',views.invoice,name="invioce"),
+    path('invoice/',views.invoice,name="invoice"),
     path('products/', views.product_list, name='product_list'),
-    path('your-path/', GetphoneMenue, name='phonemenue')
+    path('your-path/', GetphoneMenue, name='phonemenue'),
+    path('GetphoneMenue/', views.GetphoneMenue, name='getphone')
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
