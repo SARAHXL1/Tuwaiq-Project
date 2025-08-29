@@ -2,33 +2,51 @@
 
 {% block content %}
 
-<h1 class="alert alert-secondary text-center">
-    من نحن
-</h1>
-<small class="d-flex justify-content-center">
-محل متخصص في بيع احدث الاجهزة الذكيه بافضل الاسعار في المملكه 
-</small>
+<section class="text-center my-5">
+  <h1 class="alert alert-secondary">من نحن</h1>
+  <p class="lead">
+    نحن أكثر من مجرد متجر... نحن وجهتك الأولى لأحدث أجهزة أبل الذكية.<br>
+    نقدم لك تجربة تسوق تجمع بين الجودة، السعر التنافسي، وخدمة عملاء موثوقة في جميع أنحاء المملكة.
+  </p>
+</section>
 
-
-  <!-- يسار: صندوق الخريطة) -->
-<div class="col-lg-8 mb-3">
-  <div class="card bg-primary-subtle border-primary" style="height: 260px;">
-    <div class="card-body p-0 h-100">
-      <iframe
-        src="https://www.google.com/maps?q=%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6+%D8%AD%D9%8A+%D8%A7%D9%84%D9%85%D9%84%D8%B2&output=embed"
-        width="100%"
-        height="100%"
-        style="border:0;"
-        allowfullscreen
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"
-        title="خريطة: الرياض - حي الملز">
-      </iframe>
+<!-- قسم الاشتراك في النشرة البريدية -->
+<section class="bg-light py-5">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-6 offset-md-3 text-center">
+        <h4 class="mb-3">اشترك في نشرتنا البريدية لأحدث العروض والخصومات</h4>
+        <form class="d-flex">
+          <input type="email" class="form-control me-2" placeholder="أدخل بريدك الإلكتروني" aria-label="البريد الإلكتروني">
+          <button type="submit" class="btn btn-primary">اشترك</button>
+        </form>
+      </div>
     </div>
   </div>
-</div>
+</section>
+
+<section class="my-5">
+  <div class="container">
+    <h4 class="text-center mb-4">موقعنا على الخريطة</h4>
+    <div class="card bg-primary-subtle border-primary mx-auto" style="height: 260px; max-width: 800px;">
+      <div class="card-body p-0 h-100">
+        <iframe
+          src="https://www.google.com/maps?q=%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6+%D8%AD%D9%8A+%D8%A7%D9%84%D9%85%D9%84%D8%B2&output=embed"
+          width="100%" height="100%" style="border:0;" allowfullscreen loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade" title="خريطة: الرياض - حي الملز">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- نموذج الانضمام لفريق العمل  -->
+ <section class="mt-5">
+  <div class="container">
+    <h3 class="alert alert-primary text-center">طلب الانضمام لفريق العمل</h3>
+    <p class="text-center text-muted">
+      انضم لفريقنا وكن جزءًا من تجربة البيع الذكي. نبحث عن أفراد شغوفين بالتقنية والخدمة.
+    </p>
 <div class="row mt-5">
   <div class="col">
     <!-- عنوان النموذج -->
@@ -114,5 +132,7 @@
     </div>
   </div>
 </div>
+  </div>
+</section>
 
 {% endblock  %}
