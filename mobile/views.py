@@ -93,21 +93,26 @@ def details(request, id):
     product = get_object_or_404(Products, id=id)
     return render(request, "details.html", {"product": product})
 
-def add_to_cart(request):
-    if request.method == 'POST':
-        product_id = request.POST.get('product_id')
-        cart = request.session.get('cart', {})
+def add_to_cart(request, id):
+    product = get_object_or_404(Product, id=id)
 
-        # نحوله ل dict إذا كان list
-        if isinstance(cart, list):
-            new_cart = {}
-            for pid in cart:
-                new_cart[pid] = new_cart.get(pid, 0) + 1
-            cart = new_cart
+    cart = request.session.get('cart', {})
 
-        cart[str(product_id)] = cart.get(str(product_id), 0) + 1
-        request.session['cart'] = cart
-        return redirect(request.META.get('HTTP_REFERER', '/'))
+    # تأكد أن cart عبارة عن dict (بناءً على structure موحّد)
+    if isinstance(cart, list):
+        # حوّل القائمة إلى dict بعدد الكميات
+        from collections import Counter
+        cart = dict(Counter(cart))
+
+    product_id = str(id)
+    cart[product_id] = cart.get(product_id, 0) + 1
+    request.session['cart'] = cart
+
+    # التحقق من إعادة التوجيه
+    redirect_to = request.GET.get('redirect')
+    if redirect_to == 'cart':
+        return redirect('cart')
+    return redirect(request.META.get('HTTP_REFERER', '/'))
 
 def buy_now(request):
     if request.method == 'POST':

@@ -35,13 +35,13 @@
         <div class="d-flex flex-column gap-2 mt-3">
 
           <div class="d-flex justify-content-center gap-3 mt-2">
-            <form method="post" action="{% url 'add_to_cart' %}">
+            <form method="post" action="{% url 'add_to_cart' product.id %}?redirect=stay">
                 {% csrf_token %}
                 <input type="hidden" name="product_id" value="{{ product.id }}">
                 <button type="submit" class="btn btn-outline-success rounded-pill px-4 py-2">أضف إلى السلة</button>
             </form>
 
-            <form method="post" action="{% url 'buy_now' %}">
+            <form method="post" action="{% url 'add_to_cart' product.id %}?redirect=cart">
                 {% csrf_token %}
                 <input type="hidden" name="product_id" value="{{ product.id }}">
                 <button type="submit" class="btn rounded-pill px-5 py-2" style="background-color: rgba(32, 80, 151, 0.861); color: white;">اشترِ الآن</button>

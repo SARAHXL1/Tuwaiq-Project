@@ -22,11 +22,11 @@
   
 </div>
       <div class="d-flex justify-content-center gap-4 mt-4">
-        <form method="post" action="/add-to-cart/{{ product.id }}/">
+        <form method="post" action="{% url 'add_to_cart' product.id %}?redirect=stay">
           {% csrf_token %}
           <button type="submit" class="btn btn-outline-primary btn-lg px-5 py-3 fs-5">أضف إلى السلة</button>
         </form>
-        <form method="post" action="/buy-now/{{ product.id }}/">
+        <form method="post" action="{% url 'add_to_cart' product.id %}?redirect=cart">
           {% csrf_token %}
           <button type="submit" class="btn btn-danger btn-lg px-5 py-3 fs-5">اشترِ الآن</button>
         </form>
