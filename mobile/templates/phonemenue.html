@@ -32,7 +32,24 @@
         {% endif %}
         <p class="text-muted mb-1">اللون: {{ product.color }}</p>
         <p class="text-primary fw-semibold">{{ product.price|floatformat:0 }} ريال</p>
-        <a href="{% url 'details' product.id %}" class="btn btn-outline-primary rounded-pill mt-2">عرض التفاصيل</a>
+        <div class="d-flex flex-column gap-2 mt-3">
+
+          <div class="d-flex justify-content-center gap-3 mt-2">
+            <form method="post" action="{% url 'add_to_cart' %}">
+                {% csrf_token %}
+                <input type="hidden" name="product_id" value="{{ product.id }}">
+                <button type="submit" class="btn btn-outline-success rounded-pill px-4 py-2">أضف إلى السلة</button>
+            </form>
+
+            <form method="post" action="{% url 'buy_now' %}">
+                {% csrf_token %}
+                <input type="hidden" name="product_id" value="{{ product.id }}">
+                <button type="submit" class="btn rounded-pill px-5 py-2" style="background-color: rgba(32, 80, 151, 0.861); color: white;">اشترِ الآن</button>
+            </form>
+          </div>
+          <a href="{% url 'details' product.id %}" class="btn rounded-pill px-4 py-2" style="background-color: rgba(95, 155, 208, 0.594); color: white;">عرض التفاصيل</a>
+
+        </div>
       </div>
     </div>
     {% empty %}

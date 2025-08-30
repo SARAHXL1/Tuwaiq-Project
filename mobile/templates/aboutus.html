@@ -1,14 +1,52 @@
 {% extends 'base.html' %}
 
 {% block content %}
+<style>
+  button[type="submit"] {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  body {
+    font-family: 'Cairo', sans-serif;
+    line-height: 1.8;
+  }
+  h1, h3, h4 {
+    font-weight: bold;
+  }
+  p, label, select, input, textarea {
+    font-size: 1.1rem;
+    text-align: right;
+  }
+  h1, h3, h4 {
+    text-align: center;
+  }
+  button:hover {
+    transform: scale(1.05);
+    transition: all 0.3s ease-in-out;
+  }
+</style>
 
 <section class="text-center my-5">
-  <h1 class="alert alert-secondary">من نحن</h1>
-  <p class="lead">
+  <h1 class="alert alert-secondary text-center">من نحن</h1>
+  <p class="lead text-center">
     نحن أكثر من مجرد متجر... نحن وجهتك الأولى لأحدث أجهزة أبل الذكية.<br>
     نقدم لك تجربة تسوق تجمع بين الجودة، السعر التنافسي، وخدمة عملاء موثوقة في جميع أنحاء المملكة.
   </p>
 </section>
+<h4 class="mt-5 text-center">رؤيتنا</h4>
+<p class="text-center">في متجر طويق، نؤمن بأن التقنية ليست فقط أجهزة، بل أسلوب حياة. رؤيتنا أن نكون الخيار الأول للعملاء الباحثين عن الابتكار، الثقة، والتجربة الذكية.</p>
+
+<h4 class="mt-4 text-center">رسالتنا</h4>
+<p class="text-center">تقديم تجربة تسوق ذكية ومتميزة من خلال منتجات أصلية وخدمة عملاء استثنائية، مع الالتزام بالقيم السعودية الأصيلة.</p>
+
+<h4 class="mt-4 text-center">قيمنا</h4>
+<ul class="list-unstyled text-center">
+  <li>• الثقة</li>
+  <li>• الجودة</li>
+  <li>• الشفافية</li>
+  <li>• الابتكار</li>
+</ul>
 
 <!-- قسم الاشتراك في النشرة البريدية -->
 <section class="bg-light py-5">
@@ -41,97 +79,111 @@
 </section>
 
 <!-- نموذج الانضمام لفريق العمل  -->
- <section class="mt-5">
-  <div class="container">
-    <h3 class="alert alert-primary text-center">طلب الانضمام لفريق العمل</h3>
+<section class="mt-5">
+  <div class="container d-grid">
+    <h3 class="alert alert-primary text-center">انضم إلى عائلة متجر طويق للاجهزة الذكيه !</h3>
     <p class="text-center text-muted">
-      انضم لفريقنا وكن جزءًا من تجربة البيع الذكي. نبحث عن أفراد شغوفين بالتقنية والخدمة.
+      هل تحلم بالعمل في بيئة تقنية ملهمة؟ نحن نبحث عن أفراد شغوفين بالتقنية، ملتزمين، ويرغبون في ترك بصمتهم.
+      انضم لفريقنا وساهم في تقديم تجربة ذكية لعملائنا.
     </p>
-<div class="row mt-5">
-  <div class="col">
-    <!-- عنوان النموذج -->
-    <div class="row">
-      <div class="col">
-        <h3 class="alert alert-primary text-center">طلب الانضمام لفريق العمل</h3>
-      </div>
-    </div>
-    <hr class="text-muted">
 
-    <!-- الصف الأول: الاسم، الهاتف، البريد -->
-    <div class="row mt-3">
-      <div class="col">
-        <label class="form-label">الاسم الكامل</label>
-        <input type="text" class="form-control" placeholder="أدخل اسمك الكامل">
+    <form onsubmit="event.preventDefault(); alert('تم إرسال الطلب بنجاح!')">
+      <!-- الصف الأول -->
+      <div class="row mt-4">
+        <div class="col-md-6 mb-3">
+          <label class="form-label">الاسم الكامل</label>
+          <input type="text" class="form-control" placeholder="أدخل اسمك الكامل" required>
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label">البريد الإلكتروني</label>
+          <input type="email" class="form-control" placeholder="you@example.com" required>
+        </div>
       </div>
-      <div class="col">
-        <label class="form-label">رقم الهاتف</label>
-        <input type="text" class="form-control" placeholder="أدخل رقم هاتفك">
-      </div>
-      <div class="col">
-        <label class="form-label">البريد الإلكتروني</label>
-        <input type="text" class="form-control" placeholder="you@example.com">
-      </div>
-    </div>
-    <hr class="text-muted">
 
-    <!-- الصف الثاني: العنوان، المسمى الوظيفي، تاريخ الميلاد، رابط السيرة -->
-    <div class="row mt-3">
-      <div class="col">
-        <label class="form-label">العنوان</label>
-        <input type="text" class="form-control" placeholder="أدخل عنوانك">
+      <!-- الصف الثاني -->
+      <div class="row">
+        <div class="col-md-4 mb-3">
+          <label class="form-label">رقم الهاتف</label>
+          <input type="tel" class="form-control" placeholder="05XXXXXXXX" required>
+        </div>
+        <div class="col-md-4 mb-3">
+          <label class="form-label">المدينة</label>
+          <select class="form-select" required>
+            <option selected disabled>اختر المدينة</option>
+            <option>الرياض</option>
+            <option>جدة</option>
+            <option>الدمام</option>
+            <option>حفر الباطن</option>
+          </select>
+        </div>
+        <div class="col-md-4 mb-3">
+          <label class="form-label">تاريخ الميلاد</label>
+          <input type="date" class="form-control" required>
+        </div>
       </div>
-      <div class="col">
-        <label class="form-label">المسمى الوظيفي المطلوب</label>
-        <select class="form-select">
-          <option selected>اختر المسمى الوظيفي</option>
-          <option>موظف استقبال</option>
-          <option>مدير مكتب</option>
-          <option>نادل</option>
-          <option>مضيف</option>
-          <option>مدير الفندق</option>
-        </select>
-      </div>
-      <div class="col">
-        <label class="form-label">تاريخ الميلاد</label>
-        <input type="date" class="form-control">
-      </div>
-      <div class="col">
-        <label class="form-label">رابط السيرة الذاتية</label>
-        <input type="text" class="form-control" placeholder="https://">
-      </div>
-    </div>
 
-    <!-- نوع التوظيف المفضل -->
-    <div class="row mt-3">
-      <h5 class="text-end mb-2">نوع التوظيف المفضل</h5>
-      <hr class="text-muted">
-      <div class="col d-flex justify-content-end">
-        <input type="radio" name="contractType" class="form-check-input" id="fullTime">
-        <label for="fullTime" class="form-check-label p-2">دوام كامل</label>
-        <input type="radio" name="contractType" class="form-check-input" id="partTime">
-        <label for="partTime" class="form-check-label p-2">دوام جزئي</label>
+      <!-- الصف الثالث -->
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label">العنوان</label>
+          <input type="text" class="form-control" placeholder="الحي، الشارع، المبنى" required>
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label">رابط السيرة الذاتية</label>
+          <input type="url" class="form-control" placeholder="https://">
+        </div>
       </div>
-    </div>
-    <hr class="text-muted">
 
-    <!-- خبرة وسفر -->
-    <div class="row mt-3">
-      <div class="col d-flex justify-content-end">
-        <input type="checkbox" class="form-check-input" id="exp5">
-        <label for="exp5" class="form-check-label p-2">خبرة أكثر من 5 سنوات</label>
-        <input type="checkbox" class="form-check-input" id="travel">
-        <label for="travel" class="form-check-label p-2">متاح للسفر</label>
+      <!-- الصف الرابع -->
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label">المسمى الوظيفي المطلوب</label>
+          <select class="form-select">
+            <option selected disabled>اختر المسمى</option>
+            <option>مسؤول مبيعات</option>
+            <option>مدير فرع</option>
+            <option>مبرمج</option>
+            <option>كاشير</option>
+            <option>فني صيانة</option>
+          </select>
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label">نوع التوظيف المفضل</label>
+          <div class="d-flex justify-content-between px-2">
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="contractType" id="fullTime">
+              <label class="form-check-label" for="fullTime">دوام كامل</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="contractType" id="partTime">
+              <label class="form-check-label" for="partTime">دوام جزئي</label>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
 
-    <!-- زر الإرسال -->
-    <div class="row mt-4">
-      <div class="col text-center">
-        <button class="btn btn-danger px-4">إرسال الطلب</button>
+      <!-- الصف الخامس -->
+      <div class="row">
+        <div class="col-md-6 mb-3 d-flex align-items-center gap-3">
+          <input class="form-check-input" type="checkbox" id="exp">
+          <label class="form-check-label" for="exp">خبرة أكثر من 5 سنوات</label>
+        </div>
+        <div class="col-md-6 mb-3 d-flex align-items-center gap-3">
+          <input class="form-check-input" type="checkbox" id="travel">
+          <label class="form-check-label" for="travel">متاح للسفر</label>
+        </div>
       </div>
-    </div>
-  </div>
-</div>
+
+      <!-- ملاحظات -->
+      <div class="mb-4">
+        <label class="form-label">رسالة إضافية أو ملاحظات</label>
+        <textarea class="form-control" rows="4" placeholder="اكتب أي معلومات إضافية ترغب بمشاركتها..."></textarea>
+      </div>
+
+        <div class="text-center mt-4">
+          <button type="submit" class="btn btn-success px-5 py-2">إرسال الطلب</button>
+        </div>
+    </form>
   </div>
 </section>
 

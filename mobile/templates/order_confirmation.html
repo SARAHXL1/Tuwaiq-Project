@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container text-center my-5">
+  <div style="font-size: 6rem;">🎉</div>
+  <h2 class="my-4">شكرًا لشرائك من متجر طويق للأجهزة الذكية!</h2>
+  <p class="fs-4 mb-4">رقم الطلب الخاص بك هو: <strong>{{ order_number }}</strong></p>
+  <a href="{% url 'landpage' %}" class="btn btn-primary px-5 py-2">العودة للصفحة الرئيسية</a>
+</div>
+{% endblock %}

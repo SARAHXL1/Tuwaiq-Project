@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container my-5">
+  <h2 class="mb-4 text-center">🛒 السلة</h2>
+
+  <table class="table table-bordered text-center align-middle">
+    <thead class="table-light">
+      <tr>
+        <th>المنتج</th>
+        <th>الاسم</th>
+        <th>اللون</th>
+        <th>الموديل</th>
+        <th>السعر</th>
+        <th>الكمية</th>
+        <th>الإجمالي</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in product %}
+        <tr>
+          <td><img src="{{ item.image.url }}" height="60" width="60" class="rounded"></td>
+          <td>{{ item.name }}</td>
+          <td>{{ item.color }}</td>
+          <td>{{ item.model }}</td>
+          <td>{{ item.price|floatformat:0 }} ر.س</td>
+          <td>
+            <div class="d-flex justify-content-center align-items-center gap-2">
+              <form method="post" action="{% url 'decrease_quantity' item.id %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline-secondary btn-sm">−</button>
+              </form>
+              <span class="px-2">{{ item.quantity }}</span>
+              <form method="post" action="{% url 'increase_quantity' item.id %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline-secondary btn-sm">+</button>
+              </form>
+            </div>
+          </td>
+          <td>{{ item.total|floatformat:0 }} ر.س</td>
+        </tr>
+      {% empty %}
+        <tr>
+          <td colspan="7">
+            <div class="alert alert-info text-center" role="alert">
+              السلة فارغة حالياً.
+            </div>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  {% if product %}
+    <div class="text-end mt-4">
+      <h4>المجموع الكلي: {{ total_price|floatformat:0 }} ر.س</h4>
+    </div>
+  {% endif %}
+
+
+<div class="container mt-5 p-4 border rounded bg-light">
+  <h4 class="mb-4 border-bottom pb-2">📦 تفاصيل الشحن والدفع</h4>
+  <form method="post" action="{% url 'order_confirmation' %}">
+    {% csrf_token %}
+    <div class="row mb-3">
+      <div class="col-md-6">
+        <label for="full_name" class="form-label">الاسم الكامل</label>
+        <input type="text" class="form-control" id="full_name" name="full_name" placeholder="اكتب اسمك الكامل" required>
+      </div>
+      <div class="col-md-6">
+        <label for="phone" class="form-label">رقم الجوال</label>
+        <input type="tel" class="form-control" id="phone" name="phone" placeholder="05XXXXXXXX" required>
+      </div>
+    </div>
+
+    <div class="row mb-3">
+      <div class="col-md-6">
+        <label for="city" class="form-label">المدينة</label>
+        <select class="form-select" id="city" name="city" required>
+          <option value="">اختر المدينة</option>
+          <option value="الرياض">الرياض</option>
+          <option value="الدمام">الدمام</option>
+          <option value="جدة">جدة</option>
+          <option value="حفر الباطن">حفر الباطن</option>
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label for="district" class="form-label">الحي</label>
+        <select class="form-select" id="district" name="district" required>
+          <option value="">اختر الحي</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="address_details" class="form-label">تفاصيل إضافية (اختياري)</label>
+      <textarea class="form-control" id="address_details" name="address_details" rows="2" placeholder="مثال: رقم المبنى، معلم بارز، إلخ."></textarea>
+    </div>
+
+    <div class="mb-3">
+      <label for="payment" class="form-label">طريقة الدفع</label>
+      <div class="d-flex flex-wrap gap-3">
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="payment" id="card" value="بطاقة ائتمانية" checked>
+          <label class="form-check-label" for="card">بطاقة ائتمانية</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="payment" id="apple" value="Apple Pay">
+          <label class="form-check-label" for="apple">Apple Pay</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="payment" id="mada" value="مدى">
+          <label class="form-check-label" for="mada">مدى</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="payment" id="cod" value="الدفع عند الاستلام">
+          <label class="form-check-label" for="cod">الدفع عند الاستلام</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center">
+      <button type="submit" class="btn btn-success px-5 py-2">إتمام الطلب</button>
+    </div>
+  </form>
+</div>
+
+<script>
+  const districtOptions = {
+    "الرياض": ["الروضة", "النسيم", "العقيق", "الشفا"],
+    "الدمام": ["البديع", "الفيصلية", "الخليج", "الريان"],
+    "جدة": ["الصفا", "النسيم", "الشاطئ", "الفيصلية"],
+    "حفر الباطن": ["الربوة", "الباطن", "الخالدية", "المحمدية"]
+  };
+
+  document.getElementById('city').addEventListener('change', function () {
+    const city = this.value;
+    const districtSelect = document.getElementById('district');
+    districtSelect.innerHTML = '<option value="">اختر الحي</option>';
+    if (districtOptions[city]) {
+      districtOptions[city].forEach(function (district) {
+        const option = document.createElement('option');
+        option.value = district;
+        option.textContent = district;
+        districtSelect.appendChild(option);
+      });
+    }
+  });
+</script>
+
+{% endblock %}

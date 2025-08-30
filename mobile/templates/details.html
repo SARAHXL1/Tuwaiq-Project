@@ -2,57 +2,34 @@
 {% extends 'base.html'  %}
 {% block content %}
 {% load static %}
-
-
- <div class="container">
-    <h1 class="mb-4 text-center">قائمة الهواتف</h1>
-    <div class="row d-flex justify-content-between">
-        <div class="col-12 col-md-6 col-lg-4">
-            <div class="card">
-                <div class="card-body">
-                    
-                    <form action="{% url 'invoice'  %}" method="post">
-                        {% csrf_token %}
-                        <input type="hidden" name="phone_id" value="{{ phone_id }}">
-                        <div class="mb-4">
-                            <label class="form-label">ادخل اسمك الثلاثي</label>
-                            <input type="text" name="full_name" class="form-control">
-                        </div>
-                         <div class="mb-4">
-                            <label class="form-label">ادخل رقم الهاتف</label>
-                            <input type="text" name="phone" class="form-control">
-                        </div>
-                         <div class="mb-4">
-                            <label class="form-label">ادخل البريد الإليكتروني </label>
-                            <input type="text" name="email" class="form-control">
-                        </div>
-                         <div class="mb-4">
-                            <button class="btn btn-danger">مواصلة الشراء</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-        {%  for item in abc %}
-          <div class="col-12 col-md-6 col-lg-4 ">
-            <div class="card h-100 shadow-sm border-0">
-                <img src="{% static item.image %}" class="card-img-top" style="height: 250px;object-fit: contain;">
-               <div class="card-body">
-                 <h5 class="card-title">{{ item.name }}</h5>
-                 <p class="text-muted">{{item.brand}}</p>
-                 <ul class="list-unstyled small">
-                   <li>السعة {{item.storage}}</li>
-                   <li>اللون {{item.color}}</li>
-                 </ul>
-                 <div class="card-footer bg-white d-flex justify-content-between ">
-                    <span class="fw-bold text-success ">{{item.price}} رس</span>
-                    
-                 </div>
-               </div>
-            </div>
-          </div>
-        {% endfor  %}
+<div class="container py-5 text-center">
+<div class="card mx-auto" style="max-width: 700px;">
+  <div class="row g-0">
+    <div class="col-md-6 text-center p-3">
+      <img src="{{ product.image.url }}" class="img-fluid" alt="{{ product.name }}">
     </div>
- </div>
-
-{% endblock %}
+    <div class="col-md-6 p-4">
+      <h2 class="fw-bold mb-3">{{ product.name }}</h2>
+      <table class="table">
+        <tr><th> الموديل </th><td>{{ product.brand }}</td></tr>
+        <tr><th>السعة التخزينية</th><td>{{ product.storage }}</td></tr>
+        <tr><th>اللون</th><td>{{ product.color }}</td></tr>
+        <tr><th>السعر</th><td class="text-success fw-bold">{{ product.price|floatformat:0 }} ر.س</td></tr>
+      </table>
+    </div>
+    
+  </div>
+  
+</div>
+      <div class="d-flex justify-content-center gap-4 mt-4">
+        <form method="post" action="/add-to-cart/{{ product.id }}/">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-outline-primary btn-lg px-5 py-3 fs-5">أضف إلى السلة</button>
+        </form>
+        <form method="post" action="/buy-now/{{ product.id }}/">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-danger btn-lg px-5 py-3 fs-5">اشترِ الآن</button>
+        </form>
+      </div>
+</div>
+  {% endblock %}

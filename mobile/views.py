@@ -1,10 +1,12 @@
-from django.shortcuts import render
+from django.shortcuts import render , redirect
 from django.http import HttpResponse,JsonResponse
 from django.template import loader
 from .models import Category,Products
 from django.shortcuts import get_object_or_404
+import random
 # Create your views here.
-
+from .models import Category, Products
+Product = Products
 def Welcome(request):
     return HttpResponse('أهلاً بكم في دروس جانقو')
 
@@ -13,13 +15,13 @@ def product_list(request):
     return render(request, 'product_list.html', {'products': products})
 
 def Landpage(request):
-    category=Category.objects.all() # قراءة البيانات من الجدول category 
-    
-    context={
-        'data':category
+    category = Category.objects.all()
+    cart_count = len(request.session.get('cart', []))
+    context = {
+        'data': category,
+        'cart_count': cart_count
     }
-    return render(request,'landpage.html',context )
-
+    return render(request, 'landpage.html', context)
 
 def Aboutus(request):
     template=loader.get_template('aboutus.html')
@@ -46,63 +48,23 @@ def Add(request,d1,d2):
 def example(request,p1,p2,p12):
     return HttpResponse (p1 + " " + p2 + " " + p12)
 
-def invoice(request):
-    phone_id = None
-    full_name = ""
-    phone = ""
-    email = ""
+from .models import Products  # تأكد أن هذا موجود في الأعلى
 
-    phone_id = request.POST.get("phone_id") or request.GET.get("phone_id")
-    full_name = request.POST.get("full_name")
-    phone = request.POST.get("phone")
-    email = request.POST.get("email")
+def cart(request):
+    cart_dict = request.session.get('cart', {})
+    if isinstance(cart_dict, list):
+        from collections import Counter
+        cart_dict = Counter(cart_dict)
 
-    phone_data = [
-        {
-            "id": "0001",
-            "name": "iphone 15 pro",
-            "brand": "Apple",
-            "price": 4599,
-            "storage": "255GB",
-            "color": "White",
-            "image": "images/iphone15.jpg"
-        },
-        {
-            "id": "0002",
-            "name": "Galaxy s24 Ultra",
-            "brand": "Samsung",
-            "price": 3999,
-            "storage": "255GB",
-            "color": "Gray",
-            "image": "images/galaxy_s24.jpg"
-        },
-        {
-            "id": "0003",
-            "name": "Pixel 8 pro",
-            "brand": "Google",
-            "price": 3299,
-            "storage": "255GB",
-            "color": "Gray",
-            "image": "images/pixel8.jpg"
-        },
-        {
-            "id": "0004",
-            "name": "Pixel 8 pro",
-            "brand": "Google",
-            "price": 3299,
-            "storage": "255GB",
-            "color": "Gray",
-            "image": "images/pixel8.jpg"
-        },
-    ]
+    products = Products.objects.filter(id__in=cart_dict.keys())
+    total_price = sum(product.price * cart_dict[str(product.id)] for product in products)
 
-    phones = [p for p in phone_data if str(p["id"]) == str(phone_id)] if phone_id else []
+    for product in products:
+        product.quantity = cart_dict.get(str(product.id), 0)
 
-    return render(request, "invoice.html", {
-        "full_name": full_name,
-        "phone": phone,
-        "email": email,
-        "product": phones
+    return render(request, "cart.html", {
+        "product": products,
+        "total_price": total_price
     })
 
 def runindex(request):
@@ -126,6 +88,76 @@ def GetphoneMenue(request):
 
     return render(request, "phonemenue.html", context)
 
+
 def details(request, id):
     product = get_object_or_404(Products, id=id)
     return render(request, "details.html", {"product": product})
+
+def add_to_cart(request):
+    if request.method == 'POST':
+        product_id = request.POST.get('product_id')
+        cart = request.session.get('cart', {})
+
+        # نحوله ل dict إذا كان list
+        if isinstance(cart, list):
+            new_cart = {}
+            for pid in cart:
+                new_cart[pid] = new_cart.get(pid, 0) + 1
+            cart = new_cart
+
+        cart[str(product_id)] = cart.get(str(product_id), 0) + 1
+        request.session['cart'] = cart
+        return redirect(request.META.get('HTTP_REFERER', '/'))
+
+def buy_now(request):
+    if request.method == 'POST':
+        product_id = request.POST.get('product_id')
+        cart = request.session.get('cart', {})
+
+        if isinstance(cart, list):
+            new_cart = {}
+            for pid in cart:
+                new_cart[pid] = new_cart.get(pid, 0) + 1
+            cart = new_cart
+
+        cart[str(product_id)] = cart.get(str(product_id), 0) + 1
+        request.session['cart'] = cart
+        return redirect('cart')
+
+
+def increase_quantity(request, product_id):
+    cart = request.session.get('cart', {})
+
+    # تحويل list إلى dict إذا احتجنا
+    if isinstance(cart, list):
+        from collections import Counter
+        cart = Counter(cart)
+
+    cart[str(product_id)] = cart.get(str(product_id), 0) + 1
+    request.session['cart'] = cart
+    return redirect('cart')
+
+def decrease_quantity(request, product_id):
+    cart = request.session.get('cart', {})
+
+    # تحويل list إلى dict إذا احتجنا
+    if isinstance(cart, list):
+        from collections import Counter
+        cart = Counter(cart)
+
+    if str(product_id) in cart:
+        if cart[str(product_id)] > 1: 
+            cart[str(product_id)] -= 1
+        else:
+            del cart[str(product_id)]
+
+    request.session['cart'] = cart
+    return redirect('cart')
+
+def order_confirmation(request):
+    order_number = random.randint(100000, 999999)
+    return render(request, 'order_confirmation.html', {'order_number': order_number})
+
+def order_confirmation(request):
+    order_number = random.randint(100000, 999999)
+    return render(request, 'order_confirmation.html', {'order_number': order_number})
